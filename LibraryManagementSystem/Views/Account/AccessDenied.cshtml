@@ -1,0 +1,33 @@
+﻿
+@{
+    ViewBag.Title = "عدم دسترسی";
+}
+
+<div class="container mt-5">
+
+    <div class="card shadow-sm text-center">
+
+        <div class="card-body p-5">
+
+            <h1 class="text-danger mb-3">
+                403
+            </h1>
+
+            <h3>
+                دسترسی غیرمجاز
+            </h3>
+
+            <p class="text-muted mt-3">
+                شما مجوز دسترسی به این بخش از سیستم را ندارید.
+            </p>
+
+            <a href="@Url.Action("Index", "Books")"
+               class="btn btn-primary mt-3">
+                بازگشت به فهرست کتاب‌ها
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

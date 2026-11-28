@@ -1,0 +1,172 @@
+﻿
+@model LibraryManagementSystem.Models.ViewModels.UserManagementViewModel
+
+@{
+    ViewBag.Title = "مدیریت کاربران";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>مدیریت کاربران</h2>
+            <p class="text-muted">
+                مشاهده کاربران و مدیریت نقش‌های آن‌ها
+            </p>
+        </div>
+
+        <span class="badge bg-primary">
+            تعداد کاربران: @Model.Users.Count
+        </span>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            @if (Model.Users.Any())
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover table-bordered align-middle">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ردیف</th>
+                                <th>نام کاربری</th>
+                                <th>ایمیل</th>
+                                <th>نقش فعلی</th>
+                                <th>تغییر نقش</th>
+                                <th>عملیات</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @{
+                                int row = 1;
+                            }
+
+                            @foreach (var user in Model.Users)
+                            {
+                                <tr>
+                                    <td>@row</td>
+
+                                    <td>@user.UserName</td>
+
+                                    <td>@user.Email</td>
+
+                                    <td>
+                                        @foreach (var role in user.Roles)
+                                        {
+                                            <span class="badge bg-info text-dark">
+                                                @role
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @if (!user.Roles.Contains("SuperAdmin"))
+                                        {
+                                            using (Html.BeginForm(
+                                                "ChangeRole",
+                                                "Users",
+                                                FormMethod.Post,
+                                                new { @class = "d-flex gap-2" }))
+                                            {
+                                                @Html.AntiForgeryToken()
+
+                                                @Html.Hidden("userId", user.Id)
+
+                                                <select name="role"
+                                                        class="form-select form-select-sm">
+
+                                                    <option value="User"
+                                                            @(user.Roles.Contains("User") ? "selected" : "")>
+                                                        User
+                                                    </option>
+
+                                                    <option value="Admin"
+                                                            @(user.Roles.Contains("Admin") ? "selected" : "")>
+                                                        Admin
+                                                    </option>
+
+                                                </select>
+
+                                                <button type="submit"
+                                                        class="btn btn-primary btn-sm"
+                                                        onclick="return confirm('آیا از تغییر نقش این کاربر مطمئن هستید؟');">
+                                                    ذخیره
+                                                </button>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                غیرقابل تغییر
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @if (!user.Roles.Contains("SuperAdmin"))
+                                        {
+                                            using (Html.BeginForm(
+                                                "Delete",
+                                                "Users",
+                                                FormMethod.Post,
+                                                new { @class = "d-inline" }))
+                                            {
+                                                @Html.AntiForgeryToken()
+
+                                                @Html.Hidden("userId", user.Id)
+
+                                                <button type="submit"
+                                                        class="btn btn-danger btn-sm"
+                                                        onclick="return confirm('آیا از حذف این کاربر مطمئن هستید؟');">
+                                                    حذف
+                                                </button>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">
+                                                غیرقابل حذف
+                                            </span>
+                                        }
+                                    </td>
+
+                                </tr>
+
+                                row++;
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info text-center">
+                    هیچ کاربری در سیستم ثبت نشده است.
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

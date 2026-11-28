@@ -1,0 +1,100 @@
+﻿
+@{
+    ViewBag.Title = "Admin Dashboard";
+}
+
+<div class="container-fluid">
+
+    <h2 class="mb-4">Admin Dashboard</h2>
+
+    <p class="text-muted">
+        Welcome to the Library Management System.
+    </p>
+
+    <div class="row">
+
+        <!-- Total Books -->
+        <div class="col-md-3 mb-4">
+            <div class="card text-white bg-primary shadow">
+                <div class="card-body">
+                    <h5>Total Books</h5>
+                    <h2>@ViewBag.TotalBooks</h2>
+                    <p class="mb-0">Books in library</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Categories -->
+        <div class="col-md-3 mb-4">
+            <div class="card text-white bg-success shadow">
+                <div class="card-body">
+                    <h5>Total Categories</h5>
+                    <h2>@ViewBag.TotalCategories</h2>
+                    <p class="mb-0">Book categories</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Users -->
+        <div class="col-md-3 mb-4">
+            <div class="card text-white bg-info shadow">
+                <div class="card-body">
+                    <h5>Total Users</h5>
+                    <h2>@ViewBag.TotalUsers</h2>
+                    <p class="mb-0">Registered users</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Available Books -->
+        <div class="col-md-3 mb-4">
+            <div class="card text-white bg-warning shadow">
+                <div class="card-body">
+                    <h5>Available Books</h5>
+                    <h2>@ViewBag.AvailableBooks</h2>
+                    <p class="mb-0">Currently available</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <hr />
+
+    <h4 class="mb-3">Quick Management</h4>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-3">
+            @Html.ActionLink(
+                     "Manage Books",
+                     "Index",
+                     "Books",
+                     null,
+                     new { @class = "btn btn-primary btn-lg btn-block" }
+                 )
+        </div>
+
+        <div class="col-md-4 mb-3">
+            @Html.ActionLink(
+                     "Manage Categories",
+                     "Index",
+                     "Categories",
+                     null,
+                     new { @class = "btn btn-success btn-lg btn-block" }
+                 )
+        </div>
+
+        <div class="col-md-4 mb-3">
+            @Html.ActionLink(
+                     "Home Page",
+                     "Index",
+                     "Home",
+                     null,
+                     new { @class = "btn btn-secondary btn-lg btn-block" }
+                 )
+        </div>
+
+    </div>
+
+</div>

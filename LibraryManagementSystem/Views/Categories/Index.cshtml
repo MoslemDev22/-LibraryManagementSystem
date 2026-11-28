@@ -1,0 +1,95 @@
+﻿
+@model IEnumerable<LibraryManagementSystem.Models.Category>
+
+@{
+    ViewBag.Title = "Categories";
+}
+
+<h2>Book Categories</h2>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+@if (User.IsInRole("Admin"))
+{
+    <p>
+        @Html.ActionLink(
+                 "Add New Category",
+                 "Create",
+                 "Categories",
+                 null,
+                 new { @class = "btn btn-primary" }
+             )
+    </p>
+}
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Category Name</th>
+            <th>Books Count</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var category in Model)
+            {
+                <tr>
+                    <td>@category.Id</td>
+
+                    <td>@category.Name</td>
+
+                    <td>@category.Books.Count</td>
+
+                    <td>
+                        @Html.ActionLink(
+                                 "Details",
+                                 "Details",
+                                 new { id = category.Id },
+                                 new { @class = "btn btn-info btn-sm" }
+                             )
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            @Html.ActionLink(
+                                     "Edit",
+                                     "Edit",
+                                     new { id = category.Id },
+                                     new { @class = "btn btn-warning btn-sm" }
+                                 )
+
+                            @Html.ActionLink(
+                                     "Delete",
+                                     "Delete",
+                                     new { id = category.Id },
+                                     new { @class = "btn btn-danger btn-sm" }
+                                 )
+                        }
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-center">
+                    No categories found.
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>
+
+<p>
+    @Html.ActionLink("Back to Books", "Index", "Books")
+</p>

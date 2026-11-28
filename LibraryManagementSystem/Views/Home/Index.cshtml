@@ -1,0 +1,293 @@
+﻿
+@{
+    ViewBag.Title = "Home";
+}
+
+<style>
+    .home-page {
+        color: #1e293b;
+        padding-bottom: 40px;
+    }
+
+    .hero-section {
+        background: linear-gradient(120deg, #123b70, #2563eb);
+        color: white;
+        padding: 65px 45px;
+        border-radius: 18px;
+        margin: 25px 0 35px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .hero-section h1 {
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .hero-section p {
+            font-size: 17px;
+            line-height: 1.9;
+            max-width: 650px;
+            color: #e0eaff;
+        }
+
+    .hero-buttons {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 25px;
+    }
+
+        .hero-buttons a {
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+    .btn-light-custom {
+        background: white;
+        color: #1d4ed8;
+    }
+
+    .btn-outline-custom {
+        border: 1px solid white;
+        color: white;
+    }
+
+    .section-title {
+        font-size: 25px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .section-description {
+        color: #64748b;
+        margin-bottom: 25px;
+    }
+
+    .feature-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 25px;
+        height: 100%;
+        transition: 0.25s;
+    }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(15, 23, 42, 0.08);
+        }
+
+    .feature-icon {
+        width: 55px;
+        height: 55px;
+        background: #eff6ff;
+        color: #2563eb;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 27px;
+        margin-bottom: 18px;
+    }
+
+    .feature-card h4 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .feature-card p {
+        color: #64748b;
+        line-height: 1.8;
+        margin-bottom: 0;
+    }
+
+    .quick-access {
+        background: #f1f5f9;
+        border-radius: 15px;
+        padding: 30px;
+        margin-top: 35px;
+    }
+
+    .quick-link {
+        display: block;
+        background: white;
+        border: 1px solid #e2e8f0;
+        padding: 18px;
+        border-radius: 10px;
+        text-decoration: none;
+        color: #1e293b;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+        .quick-link:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+            transform: translateY(-3px);
+        }
+
+    @@media (max-width: 768px) {
+        .hero-section {
+            padding: 35px 22px;
+        }
+
+            .hero-section h1 {
+                font-size: 28px;
+            }
+
+        .section-title {
+            font-size: 22px;
+        }
+    }
+</style>
+
+<div class="home-page">
+
+    <section class="hero-section">
+
+        <h1>Welcome to Library Management System</h1>
+
+        <p>
+            Discover, explore and manage your library collection
+            with a simple and efficient management system.
+            Find your favorite books and explore different categories.
+        </p>
+
+        <div class="hero-buttons">
+
+            @Html.ActionLink(
+                     "Explore Books",
+                     "Index",
+                     "Books",
+                     null,
+                     new { @class = "btn-light-custom" }
+                 )
+
+            @if (!Request.IsAuthenticated)
+            {
+                @Html.ActionLink(
+                         "Create Account",
+                         "Register",
+                         "Account",
+                         null,
+                         new { @class = "btn-outline-custom" }
+                     )
+            }
+            else if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
+            {
+                @Html.ActionLink(
+                         "Go to Dashboard",
+                         "Index",
+                         "Dashboard",
+                         null,
+                         new { @class = "btn-outline-custom" }
+                     )
+            }
+
+        </div>
+
+    </section>
+
+    <section>
+
+        <h2 class="section-title">What You Can Do</h2>
+
+        <p class="section-description">
+            Everything you need to explore and manage your library.
+        </p>
+
+        <div class="row">
+
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+
+                    <div class="feature-icon">📚</div>
+
+                    <h4>Book Collection</h4>
+
+                    <p>
+                        Browse the available books, explore their
+                        details and find the books you are looking for.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+
+                    <div class="feature-icon">📂</div>
+
+                    <h4>Book Categories</h4>
+
+                    <p>
+                        Explore different book categories and
+                        find content based on your interests.
+                    </p>
+
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+
+                    <div class="feature-icon">🔐</div>
+
+                    <h4>User Management</h4>
+
+                    <p>
+                        Secure authentication and role-based access
+                        for administrators and registered users.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="quick-access">
+
+        <h2 class="section-title">Quick Access</h2>
+
+        <p class="section-description">
+            Start exploring the library.
+        </p>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                @Html.ActionLink(
+                         "📖  Browse All Books →",
+                         "Index",
+                         "Books",
+                         null,
+                         new { @class = "quick-link" }
+                     )
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                @Html.ActionLink(
+                         "📁  Explore Categories →",
+                         "Index",
+                         "Categories",
+                         null,
+                         new { @class = "quick-link" }
+                     )
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>

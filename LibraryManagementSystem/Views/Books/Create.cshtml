@@ -1,0 +1,67 @@
+﻿
+@model LibraryManagementSystem.Models.Book
+
+@{
+    ViewBag.Title = "Add Book";
+}
+
+<h2>Add New Book</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Title)
+        @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Title, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Author)
+        @Html.TextBoxFor(m => m.Author, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Author, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Price)
+        @Html.TextBoxFor(m => m.Price, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.Price, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.PublishYear)
+        @Html.TextBoxFor(m => m.PublishYear, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.PublishYear, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.CategoryId, "Category")
+
+        @Html.DropDownList(
+                 "CategoryId",
+                 null,
+                 "-- Select Category --",
+                 new { @class = "form-control" }
+             )
+
+        @Html.ValidationMessageFor(m => m.CategoryId, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="checkbox">
+        <label>
+            @Html.CheckBoxFor(m => m.IsAvailable)
+            Available
+        </label>
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">
+        Save Book
+    </button>
+}
+
+<br />
+
+@Html.ActionLink("Back to Books", "Index")

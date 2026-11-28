@@ -1,0 +1,149 @@
+﻿
+@model IEnumerable<LibraryManagementSystem.Models.Book>
+
+@{
+    ViewBag.Title = "Books";
+}
+
+<div class="books-page">
+
+    <h2>Library Books</h2>
+
+    @using (Html.BeginForm("Index", "Books", FormMethod.Get))
+    {
+        <div class="search-container">
+
+            <input type="text"
+                   name="searchString"
+                   value="@ViewBag.SearchString"
+                   placeholder="Search by title, author or category..."
+                   class="form-control search-input" />
+
+            <div class="search-buttons">
+
+                <button type="submit" class="btn btn-success">
+                    Search
+                </button>
+
+                @Html.ActionLink(
+                         "Clear",
+                         "Index",
+                         "Books",
+                         null,
+                         new { @class = "btn btn-default" }
+                     )
+
+            </div>
+
+        </div>
+    }
+
+    @* فقط Admin می‌تواند کتاب جدید اضافه کند *@
+
+    @if (User.IsInRole("Admin"))
+    {
+        <p class="add-book-container">
+            @Html.ActionLink(
+                     "Add New Book",
+                     "Create",
+                     "Books",
+                     null,
+                     new { @class = "btn btn-primary" }
+                 )
+        </p>
+    }
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped books-table">
+
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Price</th>
+                    <th>Publish Year</th>
+                    <th>Category</th>
+                    <th>Available</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var book in Model)
+                    {
+                        <tr>
+                            <td>@book.Title</td>
+
+                            <td>@book.Author</td>
+
+                            <td>@book.Price</td>
+
+                            <td>@book.PublishYear</td>
+
+                            <td>
+                                @(book.Category != null
+                                    ? book.Category.Name
+                                    : "No Category")
+                            </td>
+
+                            <td>
+                                @(book.IsAvailable ? "Yes" : "No")
+                            </td>
+
+                            <td>
+                                <div class="action-buttons">
+
+                                    @* همه کاربران می‌توانند جزئیات را ببینند *@
+
+                                    @Html.ActionLink(
+                                             "Details",
+                                             "Details",
+                                             new { id = book.Id },
+                                             new { @class = "btn btn-info btn-sm" }
+                                         )
+
+                                    @* فقط Admin می‌تواند ویرایش و حذف کند *@
+
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        @Html.ActionLink(
+                                                 "Edit",
+                                                 "Edit",
+                                                 new { id = book.Id },
+                                                 new { @class = "btn btn-warning btn-sm" }
+                                             )
+
+                                        @Html.ActionLink(
+                                                 "Delete",
+                                                 "Delete",
+                                                 new { id = book.Id },
+                                                 new { @class = "btn btn-danger btn-sm" }
+                                             )
+                                    }
+
+                                </div>
+                            </td>
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="text-center">
+                            No books found.
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

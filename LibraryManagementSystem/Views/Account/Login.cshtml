@@ -1,0 +1,86 @@
+﻿
+@model LibraryManagementSystem.Models.ViewModels.LoginViewModel
+
+@{
+    ViewBag.Title = "ورود";
+}
+
+<h2>ورود به حساب کاربری</h2>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            @Html.ValidationSummary(
+                     true,
+                     "",
+                     new { @class = "text-danger" }
+                 )
+
+            @Html.Hidden(
+                     "returnUrl",
+                     (string)ViewBag.ReturnUrl
+                 )
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.UserName)
+
+                @Html.TextBoxFor(
+                         m => m.UserName,
+                         new { @class = "form-control" }
+                     )
+
+                @Html.ValidationMessageFor(
+                         m => m.UserName,
+                         "",
+                         new { @class = "text-danger" }
+                     )
+            </div>
+
+            <br />
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.Password)
+
+                @Html.PasswordFor(
+                         m => m.Password,
+                         new { @class = "form-control" }
+                     )
+
+                @Html.ValidationMessageFor(
+                         m => m.Password,
+                         "",
+                         new { @class = "text-danger" }
+                     )
+            </div>
+
+            <br />
+
+            <div class="checkbox">
+                <label>
+                    @Html.CheckBoxFor(m => m.RememberMe)
+                    مرا به خاطر بسپار
+                </label>
+            </div>
+
+            <br />
+
+            <button type="submit" class="btn btn-success">
+                ورود
+            </button>
+        }
+
+        <hr />
+
+        <p>
+            حساب کاربری ندارید؟
+            @Html.ActionLink("ثبت نام کنید", "Register", "Account")
+        </p>
+
+    </div>
+</div>
